@@ -27,10 +27,10 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 22
           package-manager-cache: false
       - name: Installer les dépendances
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Exporter le fichier de verrouillage pour le versionner
         run: node -e "const b = require('fs').readFileSync('package-lock.json').toString('base64'); for (let i = 0; i < b.length; i += 60000) console.log('INVESTZEN_LOCKFILE_B64_' + Math.floor(i / 60000) + ':' + b.slice(i, i + 60000));"
       - name: Vérifier les vulnérabilités des dépendances
