@@ -1,27 +1,53 @@
-# InvestZen — MVP
+# InvestZen
 
-Prototype frontend statique en HTML, CSS et JavaScript, sans framework ni dépendance npm. Ouvre `index.html` dans un navigateur pour tester le site.
+Application pédagogique autour de l’investissement, construite progressivement.
 
-## Fonctionnalités
-- Landing page responsive et identité visuelle fintech.
-- Simulateur avec capital initial, versements mensuels, durée, rendement hypothétique et frais.
-- Sauvegarde locale de 10 scénarios maximum via `localStorage`.
-- Comparaison pédagogique des indices MSCI World, S&P 500 et MSCI Emerging Markets.
-- Glossaire filtrable.
-- Présentation de l'offre gratuite et de l'offre Plus envisagée.
+## Stack retenue
 
-## Limites de cette V1
-- Aucun compte utilisateur ni synchronisation serveur.
-- Aucune donnée ETF ou cotation en temps réel.
-- Aucun paiement, affiliation ou collecte d'e-mails.
-- Les exemples ne constituent pas des recommandations.
-- Le simulateur suppose un rendement constant : il ne prédit pas les marchés.
+- Next.js (App Router) et React pour le site et les espaces connectés.
+- TypeScript pour fiabiliser le code.
+- Tailwind CSS pour les styles.
+- Supabase prévu pour PostgreSQL, l’authentification et les permissions.
+- Stripe prévu pour les abonnements et paiements.
+- Vercel prévu pour l’hébergement.
 
-## Déploiement gratuit avec GitHub Pages
-Dans le dépôt, ouvrir **Settings → Pages**, sélectionner **Deploy from a branch**, puis choisir `main` et `/ (root)`. Enregistrer. GitHub affichera l'URL une fois le site publié.
+## Démarrer en local
 
-## Avant une ouverture au public
-- Ajouter des mentions légales et une politique de confidentialité adaptées.
-- Vérifier le périmètre réglementaire avant toute recommandation personnalisée ou affiliation.
-- Sourcer et dater les informations ETF et renvoyer vers les documents officiels (DIC/prospectus).
-- Conserver des avertissements clairs sur le risque de perte en capital.
+```bash
+npm install
+npm run dev
+```
+
+Puis ouvrir http://localhost:3000.
+
+Vérifications disponibles :
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Organisation actuelle
+
+```text
+src/app/
+  page.tsx                 # accueil public
+  connexion/page.tsx       # route de connexion (placeholder)
+  dashboard/page.tsx       # espace membre (à protéger)
+  admin/page.tsx           # administration (à sécuriser)
+  dev/page.tsx             # outils développeur (à sécuriser)
+reference/
+  landing-page.html        # version HTML validée, conservée comme référence
+  connexion.html           # prototype de connexion validé, conservé comme référence
+```
+
+## Sécurité — état de cette livraison
+
+Les routes `dashboard`, `admin` et `dev` sont uniquement des écrans de structure. Elles ne contiennent aucune donnée privée et ne constituent pas encore des espaces sécurisés. Avant toute mise en production, il faudra mettre en place l’authentification, les contrôles de rôles côté serveur, les politiques d’accès à la base de données (RLS), la validation des entrées et les tests de sécurité.
+
+Aucune connexion Supabase ou Stripe n’est active dans cette livraison. Ne jamais committer de secret ni de clé privée. Les variables à prévoir sont listées dans `.env.example`.
+
+## Références visuelles
+
+Les pages HTML validées précédemment sont conservées dans `reference/`. Elles servent de référence pour intégrer fidèlement le design dans les composants Next.js, sans remplacer le contenu validé à ce stade.
