@@ -32,7 +32,7 @@ jobs:
       - name: Installer les dépendances
         run: npm install
       - name: Exporter le fichier de verrouillage pour le versionner
-        run: node -e "process.stdout.write('INVESTZEN_LOCKFILE_B64:' + require('fs').readFileSync('package-lock.json').toString('base64') + '\n')"
+        run: node -e "const b = require('fs').readFileSync('package-lock.json').toString('base64'); for (let i = 0; i < b.length; i += 60000) console.log('INVESTZEN_LOCKFILE_B64_' + Math.floor(i / 60000) + ':' + b.slice(i, i + 60000));"
       - name: Vérifier les vulnérabilités des dépendances
         run: npm audit --audit-level=moderate
       - name: Vérifier TypeScript
