@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 const tools = [
   { title: 'Simulateur', text: 'Comparer des scénarios hypothétiques, sans promesse de rendement.' },
   { title: 'Comprendre les ETF', text: 'Découvrir les indices, les frais, la diversification et les risques.' },
@@ -8,10 +10,10 @@ export default function HomePage() {
   return (
     <main className="min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="/" className="text-2xl font-extrabold tracking-tight">Invest<span className="text-[var(--purple)]">Zen</span></a>
+        <Link href="/" className="text-2xl font-extrabold tracking-tight">Invest<span className="text-[var(--purple)]">Zen</span></Link>
         <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
           <a href="#outils">Les outils</a>
-          <a href="/connexion">Connexion</a>
+          <Link href="/connexion">Connexion</Link>
         </nav>
       </header>
       <section className="bg-[#f7f7ff] px-6 py-24">
@@ -21,7 +23,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-xl text-lg leading-8 text-[var(--muted)]">Comprends le PEA, compare les ETF et simule tes scénarios. Des outils clairs pour apprendre à investir, sans jargon inutile.</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <a className="rounded-lg bg-[var(--purple)] px-5 py-3 font-semibold text-white" href="#outils">Découvrir les outils</a>
-            <a className="rounded-lg border border-[var(--line)] bg-white px-5 py-3 font-semibold" href="/connexion">Créer mon accès</a>
+            <Link className="rounded-lg border border-[var(--line)] bg-white px-5 py-3 font-semibold" href="/connexion">Créer mon accès</Link>
           </div>
         </div>
       </section>
